@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
     <div class="g" data-fx="kame"><div class="ic">🙌</div><div><b>Kamehameha</b><span>2 tangan dirapatkan, tahan, dorong</span></div><label class="en"><input type="checkbox" data-en="kame" checked aria-label="Aktifkan efek ini"></label><button class="tryb" data-try="kame">coba</button></div>
     <div class="g" data-fx="thunder"><div class="ic">☝️</div><div><b>Petir</b><span>telunjuk ke atas, tinggi</span></div><label class="en"><input type="checkbox" data-en="thunder" checked aria-label="Aktifkan efek ini"></label><button class="tryb" data-try="thunder">coba</button></div>
     <div class="g" data-fx="shoot"><div class="ic">👉</div><div><b>Tembak hati</b><span>jari pistol</span></div><label class="en"><input type="checkbox" data-en="shoot" checked aria-label="Aktifkan efek ini"></label><button class="tryb" data-try="shoot">coba</button></div>
-    <div class="g" data-fx="scene"><div class="ic">3️⃣</div><div><b>Ganti latar</b><span>3 jari (jempol &amp; kelingking tekuk)</span></div><label class="en"><input type="checkbox" data-en="scene" checked aria-label="Aktifkan efek ini"></label><button class="tryb" data-try="scene">coba</button></div>
+    <div class="g" data-fx="scene"><div class="ic">✊</div><div><b>Ganti latar</b><span>kepalan tangan, tahan 1 detik</span></div><label class="en"><input type="checkbox" data-en="scene" checked aria-label="Aktifkan efek ini"></label><button class="tryb" data-try="scene">coba</button></div>
     <h2 style="margin-top:14px">Tambahan</h2>
     <label class="opt"><input type="checkbox" id="master" checked> Efek dari gerakan aktif</label>
     <label class="opt"><input type="checkbox" id="trail"> Hati mengikuti jari</label>
@@ -389,7 +389,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
       if (thumb(h) === -1) return 'rain';
       if (hands.length === 1 && openPalm(h) && waveE > .008) return 'sakura';
       if (f.i && f.mc && f.rc && f.pc) { if (d(h[4], h[5]) > sz(h) * .55) return 'shoot'; if (h[8].y < .35 && h[8].y < h[5].y - sz(h) * .8) return 'thunder'; }
-      if (f.i && f.m && f.r && f.pc) return 'scene';
+      if (f.ic && f.mc && f.rc && f.pc && thumb(h) === 0) return 'scene';
       if (fingerHeart(h) && f.p === false) return 'hearts';
       if (f.i && f.p && f.mc && f.rc) return 'lasers';
       if (f.i && f.m && f.rc && f.pc) return 'confetti';
@@ -405,7 +405,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
     if (g && g === sName) streak++; else { sName = g; streak = g ? 1 : 0; }
     const nowT = performance.now(), okAll = $('master').checked;
     if (g && g !== 'scene' && streak >= 6 && okAll && on(g)) trigger(g);
-    if (g === 'scene' && streak >= 8 && okAll && on('scene') && nowT > lastScene + 1800) { lastScene = nowT; cycleScene(); }
+    if (g === 'scene' && streak >= 18 && okAll && on('scene') && nowT > lastScene + 1800) { lastScene = nowT; cycleScene(); }
     if (game.on && g && g === game.target && streak >= 5) { game.score++; say('Benar! +1 ✅'); trigger(g); nextRound(); streak = 0; }
     let kPose = false, ks = 0;
     if (hs.length === 2) { const [A, B] = hs, Lh = A[0].x < B[0].x ? A : B, Rh = Lh === A ? B : A; ks = (sz(A) + sz(B)) / 2; kPose = openPalm(A) && openPalm(B) && d(A[0], B[0]) < ks * 1.3 && Lh[9].x < Rh[9].x; }
