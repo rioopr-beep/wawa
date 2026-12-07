@@ -38,14 +38,43 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
 .row{display:flex;gap:8px;margin-top:12px}.row button{flex:1;padding:8px}
 .err{color:#ff9aa8;max-width:460px}
 .stage.v{max-width:380px;margin:0 auto}
+.help{position:fixed;inset:0;z-index:20;background:rgba(8,3,12,.78);display:flex;align-items:center;justify-content:center;padding:14px}
+.help .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:20px 20px 16px}
+.help h2{font:italic 700 24px Georgia,serif;margin:0 0 6px;padding-right:36px}
+.help h3{font-size:13px;letter-spacing:.05em;color:var(--muted);margin:16px 0 6px;font-weight:600;text-transform:uppercase}
+.help ol{margin:0;padding-left:20px}.help li{margin-bottom:6px}
+.help .gl{list-style:none;margin:0;padding:0}
+.help .gl li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.help .hi{font-size:22px;min-width:54px;text-align:center;white-space:nowrap}
+.help .x{position:absolute;right:12px;top:12px;background:#3a2450;padding:4px 10px}
+.help #helpClose{width:100%;margin-top:14px}
 .opt select{flex:1;min-width:0;background:#120a18;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px}
 .game{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(0,0,0,.7);padding:6px 16px;border-radius:12px;font-weight:700;text-align:center;z-index:3;white-space:nowrap}
 .cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:italic 700 clamp(80px,20vw,200px)/1 Georgia,serif;color:#fff;text-shadow:0 0 30px #ff5c93;pointer-events:none;z-index:3}
 </style>
 </head>
 <body>
+<div class="help" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <div class="card">
+    <button class="x" id="helpX" aria-label="Tutup">✕</button>
+    <h2 id="helpT">Cara pakai</h2>
+    <h3>Mulai cepat</h3>
+    <ol>
+      <li>Klik <b>Nyalakan kamera</b>, lalu pilih <b>Izinkan</b>.</li>
+      <li>Duduk sekitar satu lengan dari layar, di tempat yang terang. Tunjukkan telapak atau punggung tangan ke kamera.</li>
+      <li>Tahan gerakan sekitar setengah detik sampai efeknya muncul.</li>
+      <li>Kalau tangan tidak terbaca, centang <b>Tampilkan titik tangan</b> untuk melihat apakah tangannya terdeteksi.</li>
+    </ol>
+    <h3>Gerakan tangan</h3>
+    <ul class="gl"><li><span class="hi">🫶</span><div><b>Hati</b><br>Dua tangan di depan dada. Temukan ujung jempol kiri-kanan, lalu ujung telunjuk kiri-kanan, sampai membentuk hati. Atau hati jari: satukan ujung jempol dan telunjuk satu tangan, tiga jari lain lurus.</div></li><li><span class="hi">❌</span><div><b>Kembang api</b><br>Silangkan kedua lengan di depan dada seperti huruf X. Atau kepalkan kedua tangan dan angkat dua jempol ke atas.</div></li><li><span class="hi">👎</span><div><b>Hujan</b><br>Kepalkan tangan, lalu arahkan jempol lurus ke bawah.</div></li><li><span class="hi">🤘</span><div><b>Laser</b><br>Angkat telunjuk dan kelingking. Jari tengah dan jari manis ditekuk.</div></li><li><span class="hi">✌️</span><div><b>Konfeti</b><br>Telunjuk dan jari tengah lurus (tanda peace). Jari manis dan kelingking ditekuk.</div></li><li><span class="hi">🖐️🖐️</span><div><b>Bintang</b><br>Buka kedua telapak dengan jari lurus, lalu renggangkan kedua tangan lebar ke kiri dan kanan.</div></li><li><span class="hi">🖐️</span><div><b>Sakura</b><br>Satu telapak terbuka, ayunkan ke kiri-kanan seperti melambai. Makin cepat makin mudah terbaca.</div></li><li><span class="hi">🙌</span><div><b>Kamehameha</b><br>Dua telapak terbuka dirapatkan berdampingan seperti menangkap bola. Tahan sebentar sampai bola biru muncul, lalu dorong ke arah kamera atau lepaskan.</div></li><li><span class="hi">☝️</span><div><b>Petir</b><br>Telunjuk lurus ke atas, tangan diangkat tinggi di atas kepala. Jempol dirapatkan ke telapak.</div></li><li><span class="hi">👉</span><div><b>Tembak hati</b><br>Bentuk pistol: telunjuk lurus, jempol terbuka, tiga jari lain ditekuk. Arahkan ke mana saja, hati melesat ke arah jari.</div></li><li><span class="hi">✊</span><div><b>Ganti latar</b><br>Kepalkan tangan (jempol tidak ke atas atau bawah), tahan sekitar 1 detik. Latar pindah ke pilihan berikutnya. Bisa juga lewat kolom Latar di panel kanan.</div></li><li><span class="hi">❄️</span><div><b>Salju</b><br>Dua telapak terbuka diangkat tinggi di atas kepala.</div></li><li><span class="hi">🦋</span><div><b>Kupu-kupu</b><br>Satu telapak terbuka, ditahan diam sekitar 1 detik. Kupu-kupu beterbangan di sekitar tangan.</div></li><li><span class="hi">🌷</span><div><b>Bunga mekar</b><br>Kepalkan tangan lalu buka jadi telapak. Bunga mekar dari telapak.</div></li><li><span class="hi">👍</span><div><b>Jepret foto</b><br>Satu jempol ke atas. Ada hitung mundur 3-2-1, lalu foto bingkai polaroid tersimpan.</div></li><li><span class="hi">✍️</span><div><b>Gambar di udara</b><br>Angkat telunjuk saja (jari lain ditekuk, jempol rapat) lalu gerakkan. Garis neon muncul dan memudar sendiri.</div></li></ul>
+    <h3>Fitur lain</h3>
+    <ul class="gl"><li><div><b>Pesan &amp; hari jadian</b><br>Isi kolom <b>Pesan di efek hati</b> dan <b>Tanggal jadian</b>. Keduanya muncul besar saat efek hati berjalan, dan tersimpan di browser.</div></li><li><div><b>Foto melayang</b><br>Pilih foto lewat <b>Pilih foto</b> (maksimal 12). Foto ikut melayang bersama hati. Foto hanya ada di laptop ini, tidak dikirim ke mana pun.</div></li><li><div><b>Hati mengikuti jari</b><br>Centang <b>Hati mengikuti jari</b>: hati kecil keluar dari ujung telunjuk selama tangan terlihat.</div></li><li><div><b>Latar &amp; format</b><br>Kolom <b>Latar</b> mengganti latar (langit malam, pantai, kota, galaksi); perlu <b>Efek di belakang orang</b> dicentang. Kolom <b>Format</b> mengubah ke vertikal 9:16 untuk TikTok. Duduk berdekatan, karena tampilan vertikal memotong bagian tengah.</div></li><li><div><b>Rekam video</b><br>Pilih <b>Durasi rekam</b>, lalu tekan <b>Rekam</b>. Ada hitung mundur 3-2-1. Tekan lagi untuk berhenti dan menyimpan. Kalau sudah memilih lagu di kolom <b>Lagu</b>, lagunya ikut terekam.</div></li><li><div><b>Efek ikut suara</b><br>Pilih lagu lalu tekan <b>Putar lagu</b>, atau centang <b>Efek berdenyut ikut suara</b> (minta izin mikrofon). Efek berdenyut mengikuti dentuman.</div></li><li><div><b>Tantangan</b><br>Tombol <b>Mulai tantangan</b>: layar menyuruh gerakan tertentu, 6 detik per ronde, 10 ronde, ada skor. Cocok dimainkan berdua.</div></li><li><div><b>Mematikan efek</b><br>Setiap gerakan punya kotak centang di barisnya untuk menonaktifkannya. <b>Efek dari gerakan aktif</b> adalah saklar utama. Tombol <b>coba</b> memperlihatkan efeknya tanpa gerakan.</div></li></ul>
+    <button id="helpClose">Mengerti, mulai</button>
+  </div>
+</div>
 <h1>Reaksi Tangan</h1>
 <p class="sub">Gerakkan tangan di depan kamera, efeknya muncul di belakang kalian berdua.</p>
+<button class="alt" id="helpBtn" style="margin-bottom:12px">📖 Cara pakai</button>
 <div class="wrap">
   <div class="stage" id="stage">
     <video id="video" playsinline muted></video>
@@ -57,7 +86,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
     <div class="cd" id="cd" hidden></div>
     <div class="start" id="start">
       <div style="font-size:42px">🫶</div>
-      <div>Klik tombol di bawah, lalu pilih <b>Izinkan</b> saat browser minta akses kamera.</div>
+      <div>Klik tombol di bawah, lalu pilih <b>Izinkan</b> saat browser minta akses kamera.<br><small>Baru pertama? Tekan 📖 Cara pakai di atas.</small></div>
       <button id="go">Nyalakan kamera</button>
       <div class="err" id="err"></div>
     </div>
@@ -75,6 +104,11 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
     <div class="g" data-fx="thunder"><div class="ic">☝️</div><div><b>Petir</b><span>telunjuk ke atas, tinggi</span></div><label class="en"><input type="checkbox" data-en="thunder" checked aria-label="Aktifkan efek ini"></label><button class="tryb" data-try="thunder">coba</button></div>
     <div class="g" data-fx="shoot"><div class="ic">👉</div><div><b>Tembak hati</b><span>jari pistol</span></div><label class="en"><input type="checkbox" data-en="shoot" checked aria-label="Aktifkan efek ini"></label><button class="tryb" data-try="shoot">coba</button></div>
     <div class="g" data-fx="scene"><div class="ic">✊</div><div><b>Ganti latar</b><span>kepalan tangan, tahan 1 detik</span></div><label class="en"><input type="checkbox" data-en="scene" checked aria-label="Aktifkan efek ini"></label><button class="tryb" data-try="scene">coba</button></div>
+    <div class="g" data-fx="snow"><div class="ic">❄️</div><div><b>Salju</b><span>2 telapak terbuka di atas kepala</span></div><label class="en"><input type="checkbox" data-en="snow" checked aria-label="Aktifkan efek ini"></label><button class="tryb" data-try="snow">coba</button></div>
+    <div class="g" data-fx="butterfly"><div class="ic">🦋</div><div><b>Kupu-kupu</b><span>1 telapak terbuka, diam 1 detik</span></div><label class="en"><input type="checkbox" data-en="butterfly" checked aria-label="Aktifkan efek ini"></label><button class="tryb" data-try="butterfly">coba</button></div>
+    <div class="g" data-fx="bloom"><div class="ic">🌷</div><div><b>Bunga mekar</b><span>kepalan dibuka jadi telapak</span></div><label class="en"><input type="checkbox" data-en="bloom" checked aria-label="Aktifkan efek ini"></label><button class="tryb" data-try="bloom">coba</button></div>
+    <div class="g" data-fx="photo"><div class="ic">👍</div><div><b>Jepret foto</b><span>1 jempol ke atas, hitung mundur</span></div><label class="en"><input type="checkbox" data-en="photo" checked aria-label="Aktifkan efek ini"></label><button class="tryb" data-try="photo">coba</button></div>
+    <div class="g" data-fx="draw"><div class="ic">✍️</div><div><b>Gambar di udara</b><span>telunjuk saja, gerakkan</span></div><label class="en"><input type="checkbox" data-en="draw" checked aria-label="Aktifkan efek ini"></label></div>
     <h2 style="margin-top:14px">Tambahan</h2>
     <label class="opt"><input type="checkbox" id="master" checked> Efek dari gerakan aktif</label>
     <label class="opt"><input type="checkbox" id="trail"> Hati mengikuti jari</label>
@@ -84,6 +118,10 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
     <label class="opt">Format <select id="fmt"><option value="h">Lebar 16:9</option><option value="v">Vertikal 9:16</option></select></label>
     <label class="opt"><input type="checkbox" id="mic"> Efek berdenyut ikut suara</label>
     <div class="row"><button id="gameBtn">Mulai tantangan</button></div>
+    <div class="row"><button id="snapBtn">Jepret foto</button><button class="alt" id="clrBtn">Hapus gambar</button></div>
+    <label class="opt">Tanggal jadian <input type="date" id="since" style="flex:1;min-width:0;background:#120a18;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px"></label>
+    <label class="opt">Lagu <input type="file" id="song" accept="audio/*"></label>
+    <div class="row"><button class="alt" id="songBtn">Putar lagu</button></div>
     <h2 style="margin-top:14px">Pesan di efek hati</h2>
     <label class="opt"><input type="text" id="msg" maxlength="28" placeholder="mis. Untukmu, sayang"></label>
     <h2 style="margin-top:14px">Tampilan</h2>
@@ -108,7 +146,8 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
   const blurC = document.createElement('canvas'), bx = blurC.getContext('2d'); // halus kulit
   let W = 960, H = 540, hasMask = false, lastHands = [], particles = [], trail = [], active = null, prevWx = null, waveE = 0;
   const photos = [];
-  let vert = false, vw = 960, vh = 540, cropX0 = 0, cropW = 1, pulse = 0, bassAvg = 0, analyser = null, audioData = null, lastScene = 0;
+  let front = [], strokes = [], curStroke = null, penLast = 0, lastFistT = 0, bloomCool = 0, snapBusy = false, flashA = 0, songAudio = null, songCtx = null, songAn = null, songDest = null, songPlaying = false, vert = false, vw = 960, vh = 540, cropX0 = 0, cropW = 1, pulse = 0, bassAvg = 0, analyser = null, audioData = null, lastScene = 0;
+  const NEED = { butterfly: 20, photo: 12 }, abuf = new Uint8Array(256);
   const kame = { charge: 0, t: 0, x: 0, y: 0, base: 0, cool: 0, fire: null };
   const game = { on: false, target: null, t0: 0, score: 0, round: 0 };
   const mx = x => (1 - (x - cropX0) / cropW) * W, my = y => y * H;
@@ -118,12 +157,14 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
   const on = n => { const e = document.querySelector('[data-en="' + n + '"]'); return !e || e.checked; };
   const rand = (a, b) => a + Math.random() * (b - a);
   const DUR = 4500;
-  const LABEL = { hearts: 'Hati 💗', fireworks: 'Kembang api 🎆', rain: 'Hujan 🌧️', lasers: 'Laser ✨', confetti: 'Konfeti 🎉', stars: 'Bintang ⭐', sakura: 'Sakura 🌸', thunder: 'Petir ⚡', shoot: 'Tembak hati 💘' };
-  const GLOW = { hearts: '#ff5c93', fireworks: '#ffe38a', rain: '#9cc2ff', lasers: '#d28bff', confetti: '#ffffff', stars: '#fff2a8', sakura: '#ffc2d6', thunder: '#cfe0ff', shoot: '#ff7aa8' };
+  const LABEL = { hearts: 'Hati 💗', fireworks: 'Kembang api 🎆', rain: 'Hujan 🌧️', lasers: 'Laser ✨', confetti: 'Konfeti 🎉', stars: 'Bintang ⭐', sakura: 'Sakura 🌸', thunder: 'Petir ⚡', shoot: 'Tembak hati 💘', snow: 'Salju ❄️', butterfly: 'Kupu-kupu 🦋' };
+  const GLOW = { hearts: '#ff5c93', fireworks: '#ffe38a', rain: '#9cc2ff', lasers: '#d28bff', confetti: '#ffffff', stars: '#fff2a8', sakura: '#ffc2d6', thunder: '#cfe0ff', shoot: '#ff7aa8', snow: '#cfe6ff', butterfly: '#ffd1f0' };
 
   // simpan pesan
   try { $('msg').value = localStorage.getItem('rt_msg') || ''; } catch (e) {}
   $('msg').addEventListener('input', () => { try { localStorage.setItem('rt_msg', $('msg').value); } catch (e) {} });
+  try { $('since').value = localStorage.getItem('rt_since') || ''; } catch (e) {}
+  $('since').addEventListener('input', () => { try { localStorage.setItem('rt_since', $('since').value); } catch (e) {} });
 
   function size(w, h) { W = w; H = h; for (const c of [out, pc, mk, blurC]) { c.width = W; c.height = H; } $('stage').style.aspectRatio = W + '/' + H; $('stage').classList.toggle('v', vert); }
   function applyFormat() {
@@ -144,6 +185,8 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
   function trigger(name) {
     if (name === 'kame') { kameFire(W / 2, H * .55); return; }
     if (name === 'scene') { cycleScene(); return; }
+    if (name === 'photo') { snap(); return; }
+    if (name === 'bloom') { bloom(W / 2, H * .55); return; }
     const now = performance.now();
     if (active && active.name === name && active.until - now > 1500) return;
     active = { name, until: now + DUR, lastBurst: 0 };
@@ -179,6 +222,10 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
     else if (n === 'rain') { for (let i = 0; i < 10; i++) particles.push({ k: 'drop', x: rand(-50, W + 50), y: rand(-60, -10), vy: rand(14, 22) * k, len: rand(12, 26) * k, life: 1 }); }
     else if (n === 'confetti') { for (let i = 0; i < 5; i++) particles.push({ k: 'conf', x: rand(0, W), y: -20, vx: rand(-1, 1), vy: rand(2, 4.5) * k, r: rand(0, 6), vr: rand(-.2, .2), hue: rand(0, 360), w: rand(6, 12) * k, h: rand(10, 18) * k }); }
     else if (n === 'sakura') { for (let i = 0; i < 2; i++) particles.push({ k: 'petal', x: rand(-20, W), y: -20, vx: rand(.5, 1.8) * k, vy: rand(1.2, 2.8) * k, r: rand(0, 6), vr: rand(-.06, .06), s: rand(7, 14) * k, ph: rand(0, 6), c: ['#ffc2d6', '#ffb0cb', '#ffd9e5', '#ff9dbd'][Math.floor(Math.random() * 4)] }); }
+    else if (n === 'snow') { for (let i = 0; i < 4; i++) particles.push({ k: 'flake', x: rand(0, W), y: -10, vy: rand(1.2, 3.2) * k, ph: rand(0, 6), r: rand(1.5, 4.5) * k }); }
+    else if (n === 'butterfly') {
+      if (front.filter(q => q.k === 'bfly').length < 9 && Math.random() < .15) front.push({ k: 'bfly', x: Math.random() < .5 ? -20 : W + 20, y: rand(H * .2, H * .8), ox: rand(-90, 90) * k, oy: rand(-90, 60) * k, ph: rand(0, 6), c: ['#ff9ec7', '#ffb347', '#8fd3ff', '#c9a7ff'][Math.floor(Math.random() * 4)], s: rand(16, 26) * k, life: 1 });
+    }
     else if (n === 'shoot') {
       if (Math.random() < .55) {
         const h = lastHands[0]; let x, y, dx, dy;
@@ -197,8 +244,11 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
       ctx.fillStyle = 'rgba(255,130,170,.28)'; ctx.fillRect(0, 0, W, H);
       const t = $('msg').value.trim();
       if (t) { ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.shadowColor = '#e0115f'; ctx.shadowBlur = 20; ctx.font = `italic 700 ${H * .11}px Georgia,serif`; ctx.textAlign = 'center'; ctx.fillText(t, W / 2, H * .2); ctx.restore(); }
+      const dv = $('since').value;
+      if (dv) { const days = Math.floor((Date.now() - new Date(dv + 'T00:00:00')) / 864e5); if (days >= 0) { ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.shadowColor = '#e0115f'; ctx.shadowBlur = 16; ctx.font = `700 ${H * .06}px Georgia,serif`; ctx.textAlign = 'center'; ctx.fillText(`Sudah ${days} hari bersama 💗`, W / 2, H * (t ? .28 : .2)); ctx.restore(); } }
     }
     if (n === 'sakura') { ctx.fillStyle = 'rgba(255,190,210,.18)'; ctx.fillRect(0, 0, W, H); }
+    if (n === 'snow') { ctx.fillStyle = 'rgba(110,140,200,.3)'; ctx.fillRect(0, 0, W, H); }
     if (n === 'thunder') {
       ctx.fillStyle = 'rgba(8,12,40,.5)'; ctx.fillRect(0, 0, W, H);
       if (now - active.lastBurst > 380) {
@@ -235,6 +285,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
       if (p.k === 'spark') { p.x += p.vx; p.y += p.vy; p.vy += .07; p.vx *= .985; p.life -= .014; ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = `hsl(${p.hue},100%,65%)`; ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, 6.283); ctx.fill(); ctx.globalCompositeOperation = 'source-over'; return p.life > 0; }
       if (p.k === 'drop') { p.y += p.vy; p.x -= 1.5; ctx.globalAlpha = .65; ctx.strokeStyle = '#dfe9ff'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 2, p.y - p.len); ctx.stroke(); return p.y < H + 30; }
       if (p.k === 'conf') { p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.globalAlpha = 1; ctx.fillStyle = `hsl(${p.hue},90%,60%)`; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2))); ctx.restore(); return p.y < H + 30; }
+      if (p.k === 'flake') { p.ph += .03; p.x += Math.sin(p.ph) * .6; p.y += p.vy; ctx.globalAlpha = .85; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); return p.y < H + 10; }
       if (p.k === 'bullet') { p.x += p.vx; p.y += p.vy; p.life -= .02; ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = '#ff4f8b'; heart(p.x, p.y, p.s * (.5 + .5 * p.life)); ctx.fill(); if (p.life <= 0) for (let i = 0; i < 6; i++) { const a = Math.random() * 6.283, sp = rand(1, 4); particles.push({ k: 'spark', x: p.x, y: p.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, hue: 340 + rand(-20, 20), life: .8 }); } return p.life > 0 && p.x > -60 && p.x < W + 60 && p.y > -60 && p.y < H + 60; }
       if (p.k === 'petal') { p.ph += .04; p.x += p.vx + Math.sin(p.ph) * .8; p.y += p.vy; p.r += p.vr; ctx.globalAlpha = .92; ctx.fillStyle = p.c; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .5 * Math.abs(Math.cos(p.ph)) + p.s * .15, 0, 0, 6.283); ctx.fill(); ctx.restore(); return p.y < H + 30 && p.x < W + 40; }
       if (p.k === 'photo') { p.y += p.vy; p.ph += .03; const x = p.x + Math.sin(p.ph) * 14, w = p.w; if (p.y < H * .2) p.life -= .02; ctx.globalAlpha = Math.max(p.life, 0); ctx.save(); ctx.translate(x, p.y); ctx.rotate(p.rot); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 14; ctx.fillStyle = '#fff'; ctx.fillRect(-w / 2 - 6, -w / 2 - 6, w + 12, w + 26); ctx.shadowBlur = 0; const im = p.img, sw = Math.min(im.width, im.height); ctx.drawImage(im, (im.width - sw) / 2, (im.height - sw) / 2, sw, sw, -w / 2, -w / 2, w, w); ctx.restore(); return p.life > 0 && p.y > -220; }
@@ -254,6 +305,76 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
     if (vert) c.drawImage(video, cropX0 * vw, 0, cropW * vw, vh, 0, 0, W, H); else c.drawImage(video, 0, 0, W, H);
     c.restore();
   }
+  function bloom(x, y) {
+    const k = W / 960; front.push({ k: 'flower', x, y, R: 80 * k, rot: 0, a: 0, c: '#ff8fb8' });
+    for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283, dd = 95 * k; front.push({ k: 'flower', x: x + Math.cos(a) * dd, y: y + Math.sin(a) * dd, R: rand(26, 44) * k, rot: rand(0, 6), a: -rand(0, 14), c: ['#ffc2d6', '#ffffff', '#d8b4ff', '#ffe08a'][i % 4] }); }
+    say('Bunga mekar 🌷');
+  }
+  function drawFront() {
+    const h = lastHands[0], tx = h ? mx(h[9].x) : W / 2, ty = h ? my(h[9].y) : H / 2, k = W / 960;
+    front = front.filter(p => {
+      if (p.k === 'bfly') {
+        if (!active || active.name !== 'butterfly') { p.life -= .03; p.y -= 3; }
+        p.ph += .35; if (Math.random() < .03) { p.ox = rand(-90, 90) * k; p.oy = rand(-90, 60) * k; }
+        p.x += (tx + p.ox - p.x) * .04 + Math.sin(p.ph * .3) * 1.2; p.y += (ty + p.oy - p.y) * .04 + Math.cos(p.ph * .25) * 1.2;
+        const w = Math.abs(Math.sin(p.ph)) * .9 + .1, s2 = p.s;
+        ctx.save(); ctx.globalAlpha = Math.max(p.life, 0); ctx.translate(p.x, p.y); ctx.fillStyle = p.c; ctx.beginPath();
+        ctx.ellipse(-s2 * .5 * w, -s2 * .15, s2 * .55 * w, s2 * .45, -.4, 0, 6.283); ctx.ellipse(s2 * .5 * w, -s2 * .15, s2 * .55 * w, s2 * .45, .4, 0, 6.283);
+        ctx.ellipse(-s2 * .35 * w, s2 * .3, s2 * .38 * w, s2 * .3, .4, 0, 6.283); ctx.ellipse(s2 * .35 * w, s2 * .3, s2 * .38 * w, s2 * .3, -.4, 0, 6.283); ctx.fill();
+        ctx.fillStyle = '#3a1a3a'; ctx.fillRect(-1.5 * k, -s2 * .35, 3 * k, s2 * .8); ctx.restore();
+        return p.life > 0;
+      }
+      if (p.k === 'flower') {
+        p.a++; if (p.a < 0) return true;
+        const g = Math.min(1, p.a / 28), e = g * (2 - g), fade = p.a > 110 ? Math.max(0, 1 - (p.a - 110) / 40) : 1;
+        ctx.save(); ctx.globalAlpha = fade; ctx.translate(p.x, p.y); ctx.rotate(p.rot + p.a * .01); ctx.fillStyle = p.c;
+        for (let i = 0; i < 6; i++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.ellipse(p.R * .5 * e, 0, p.R * .5 * e, p.R * .26 * e, 0, 0, 6.283); ctx.fill(); }
+        ctx.fillStyle = '#ffd966'; ctx.beginPath(); ctx.arc(0, 0, p.R * .2 * e, 0, 6.283); ctx.fill(); ctx.restore();
+        return p.a < 150;
+      }
+      return false;
+    });
+  }
+  function drawStrokes(now) {
+    strokes = strokes.filter(st => { st.pts = st.pts.filter(q => now - q.t < 7000); return st.pts.length; });
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    strokes.forEach(st => { for (let i = 1; i < st.pts.length; i++) { const a = st.pts[i - 1], b = st.pts[i]; ctx.globalAlpha = Math.max(0, 1 - (now - b.t) / 7000); ctx.strokeStyle = `hsl(${(b.t / 8) % 360},100%,65%)`; ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 16; ctx.lineWidth = 6 * W / 960; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } });
+    ctx.restore();
+  }
+  function helpOpen() { $('help').hidden = false; const hc = $('helpClose'); if (hc.focus) hc.focus(); }
+  function helpShut() { $('help').hidden = true; try { localStorage.setItem('rt_seen', '1'); } catch (e) {} }
+  $('helpBtn').addEventListener('click', helpOpen); $('helpClose').addEventListener('click', helpShut); $('helpX').addEventListener('click', helpShut);
+  $('help').addEventListener('click', e => { if (e.target === $('help')) helpShut(); });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('help').hidden) helpShut(); });
+  try { if (!localStorage.getItem('rt_seen')) helpOpen(); } catch (e) { helpOpen(); }
+  $('clrBtn').addEventListener('click', () => { strokes = []; curStroke = null; });
+  function snap() {
+    if (snapBusy || !video.srcObject) { if (!video.srcObject) say('Nyalakan kamera dulu'); return; }
+    snapBusy = true; let n = 3; const cd = $('cd'); cd.hidden = false; cd.textContent = n;
+    const iv = setInterval(() => {
+      n--; if (n > 0) { cd.textContent = n; return; }
+      clearInterval(iv); cd.hidden = true; flashA = 1;
+      const pad = W * .04, c = document.createElement('canvas'); c.width = W + pad * 2; c.height = H + pad * 2 + W * .1; const x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(out, pad, pad, W, H);
+      x.fillStyle = '#7a3a58'; x.font = `italic 700 ${W * .045}px Georgia,serif`; x.textAlign = 'center';
+      x.fillText(($('msg').value.trim() || 'wawa') + '  ' + new Date().toLocaleDateString('id-ID'), c.width / 2, H + pad + W * .07);
+      c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'wawa-foto.png'; a.click(); setTimeout(() => { snapBusy = false; }, 800); }, 'image/png');
+    }, 1000);
+  }
+  $('snapBtn').addEventListener('click', snap);
+  function recStream() { const cs = out.captureStream(30); if (songDest && songAudio) songDest.stream.getAudioTracks().forEach(t => cs.addTrack(t)); return cs; }
+  $('song').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return; if (songAudio) songAudio.pause();
+    songCtx = songCtx || new (window.AudioContext || window.webkitAudioContext)(); if (songCtx.resume) songCtx.resume();
+    songAudio = new Audio(); songAudio.src = URL.createObjectURL(f); songAudio.loop = true;
+    const src = songCtx.createMediaElementSource(songAudio); songAn = songCtx.createAnalyser(); songAn.fftSize = 512; songDest = songCtx.createMediaStreamDestination();
+    src.connect(songAn); src.connect(songDest); src.connect(songCtx.destination);
+    songPlaying = false; $('songBtn').textContent = 'Putar lagu'; say('Lagu siap 🎵');
+  });
+  $('songBtn').addEventListener('click', () => {
+    if (!songAudio) { say('Pilih file lagu dulu'); return; } if (songCtx.resume) songCtx.resume();
+    if (songPlaying) { songAudio.pause(); songPlaying = false; $('songBtn').textContent = 'Putar lagu'; } else { songAudio.play(); songPlaying = true; $('songBtn').textContent = 'Jeda lagu'; }
+  });
   function drawScene(n, now) {
     const t = now / 1000, k = W / 960; let g;
     if (n === 'beach') {
@@ -308,13 +429,14 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
   }
   $('mic').addEventListener('change', e => { if (e.target.checked && !analyser) enableMic(); });
   function updateAudio() {
-    if (!$('mic').checked || !analyser) { pulse *= .9; return; }
-    analyser.getByteFrequencyData(audioData); let sum = 0; for (let i = 1; i < 9; i++) sum += audioData[i];
+    const an = songPlaying && songAn ? songAn : ($('mic').checked ? analyser : null);
+    if (!an) { pulse *= .9; return; }
+    an.getByteFrequencyData(abuf); let sum = 0; for (let i = 1; i < 9; i++) sum += abuf[i];
     const lvl = sum / 8 / 255; bassAvg = bassAvg * .95 + lvl * .05;
     if (lvl > bassAvg * 1.3 + .04 && lvl > .25) pulse = 1; else pulse *= .88;
   }
-  const POOL = ['hearts', 'fireworks', 'rain', 'lasers', 'confetti', 'stars', 'sakura', 'thunder', 'shoot'];
-  const HINT = { hearts: '🫶 buat hati', fireworks: '❌ silang lengan', rain: '👎 jempol bawah', lasers: '🤘 salam metal', confetti: '✌️ peace', stars: '🖐️🖐️ 2 telapak lebar', sakura: '🖐️ ayun tangan', thunder: '☝️ telunjuk ke atas', shoot: '👉 jari pistol' };
+  const POOL = ['hearts', 'fireworks', 'rain', 'lasers', 'confetti', 'stars', 'sakura', 'thunder', 'shoot', 'snow', 'butterfly'];
+  const HINT = { hearts: '🫶 buat hati', fireworks: '❌ silang lengan', rain: '👎 jempol bawah', lasers: '🤘 salam metal', confetti: '✌️ peace', stars: '🖐️🖐️ 2 telapak lebar', sakura: '🖐️ ayun tangan', thunder: '☝️ telunjuk ke atas', shoot: '👉 jari pistol', snow: '❄️ 2 tangan di atas kepala', butterfly: '🖐️ telapak diam 1 detik' };
   function renderGame(left) { $('game').textContent = `${game.round}/10  ${HINT[game.target]}  (${Math.max(0, Math.ceil(left))} dtk)  Skor ${game.score}`; }
   function nextRound() {
     if (game.round >= 10) { endGame(); return; }
@@ -349,6 +471,8 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
       }
       if ($('trail').checked) lastHands.forEach(h => { if (Math.random() < .6) { const t = h[8]; trail.push({ x: mx(t.x), y: my(t.y), vx: rand(-.8, .8), vy: rand(-1.8, -.6), s: rand(10, 22) * (W / 960), life: 1, c: ['#ff2d55', '#ff4f8b', '#ff7aa8'][Math.floor(Math.random() * 3)] }); } });
       trail = trail.filter(p => { p.x += p.vx; p.y += p.vy; p.life -= .025; ctx.save(); ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = p.c; heart(p.x, p.y, p.s); ctx.fill(); ctx.restore(); return p.life > 0; });
+      drawFront(); drawStrokes(now);
+      if (flashA > .02) { ctx.fillStyle = `rgba(255,255,255,${flashA})`; ctx.fillRect(0, 0, W, H); flashA *= .8; }
       if ($('showHands').checked) {
         const L = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
         ctx.save(); ctx.strokeStyle = 'rgba(180,255,200,.8)'; ctx.fillStyle = '#7dffb0'; ctx.lineWidth = 1.5;
@@ -374,6 +498,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
   }
   const openPalm = h => { const f = fing(h); return f.i && f.m && f.r && f.p; };
   const fingerHeart = h => d(h[4], h[8]) < sz(h) * .28 && fing(h).mc === false && fing(h).m && fing(h).r;
+  const isPen = h => { const f = fing(h); return f.i && f.mc && f.rc && f.pc && d(h[4], h[5]) <= sz(h) * .55 && !(h[8].y < .35 && h[8].y < h[5].y - sz(h) * .8); };
   function classify(hands) {
     if (hands.length === 2) {
       const [A, B] = hands, s = (sz(A) + sz(B)) / 2;
@@ -382,13 +507,16 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
       // lengan menyilang: pergelangan saling dekat, tangan kiri-layar ada di sisi kanan & sebaliknya
       const L = A[0].x < B[0].x ? A : B, R = L === A ? B : A;
       if (d(A[0], B[0]) < s * 1.1 && L[9].x > R[9].x) return 'fireworks';
+      if (A[0].y < .3 && B[0].y < .3 && openPalm(A) && openPalm(B)) return 'snow';
       if (openPalm(A) && openPalm(B) && d(A[0], B[0]) > s * 1.5) return 'stars';
     }
     for (const h of hands) {
       const f = fing(h);
       if (thumb(h) === -1) return 'rain';
+      if (hands.length === 1 && thumb(h) === 1) return 'photo';
       if (hands.length === 1 && openPalm(h) && waveE > .008) return 'sakura';
-      if (f.i && f.mc && f.rc && f.pc) { if (d(h[4], h[5]) > sz(h) * .55) return 'shoot'; if (h[8].y < .35 && h[8].y < h[5].y - sz(h) * .8) return 'thunder'; }
+      if (hands.length === 1 && openPalm(h) && waveE <= .008) return 'butterfly';
+      if (f.i && f.mc && f.rc && f.pc) { if (d(h[4], h[5]) > sz(h) * .55) return 'shoot'; if (h[8].y < .35 && h[8].y < h[5].y - sz(h) * .8) return 'thunder'; return 'draw'; }
       if (f.ic && f.mc && f.rc && f.pc && thumb(h) === 0) return 'scene';
       if (fingerHeart(h) && f.p === false) return 'hearts';
       if (f.i && f.p && f.mc && f.rc) return 'lasers';
@@ -404,9 +532,21 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
     const g = classify(hs);
     if (g && g === sName) streak++; else { sName = g; streak = g ? 1 : 0; }
     const nowT = performance.now(), okAll = $('master').checked;
-    if (g && g !== 'scene' && streak >= 6 && okAll && on(g)) trigger(g);
+    if (g && g !== 'scene' && g !== 'draw' && streak >= (NEED[g] || 6) && okAll && on(g)) trigger(g);
     if (g === 'scene' && streak >= 18 && okAll && on('scene') && nowT > lastScene + 1800) { lastScene = nowT; cycleScene(); }
     if (game.on && g && g === game.target && streak >= 5) { game.score++; say('Benar! +1 ✅'); trigger(g); nextRound(); streak = 0; }
+    const penH = okAll && on('draw') ? hs.find(isPen) : null;
+    if (penH) {
+      const px = mx(penH[8].x), py = my(penH[8].y);
+      if (!curStroke || nowT - penLast > 250) { curStroke = { pts: [] }; strokes.push(curStroke); }
+      const lp = curStroke.pts[curStroke.pts.length - 1];
+      curStroke.pts.push({ x: lp ? lp.x + (px - lp.x) * .6 : px, y: lp ? lp.y + (py - lp.y) * .6 : py, t: nowT }); penLast = nowT;
+    }
+    if (hs.length === 1) {
+      const f1 = fing(hs[0]);
+      if (f1.ic && f1.mc && f1.rc && f1.pc) lastFistT = nowT;
+      else if (openPalm(hs[0]) && nowT - lastFistT < 600 && nowT > bloomCool && nowT - lastScene > 2500 && okAll && on('bloom')) { bloomCool = nowT + 1800; bloom(mx(hs[0][9].x), my(hs[0][9].y)); }
+    }
     let kPose = false, ks = 0;
     if (hs.length === 2) { const [A, B] = hs, Lh = A[0].x < B[0].x ? A : B, Rh = Lh === A ? B : A; ks = (sz(A) + sz(B)) / 2; kPose = openPalm(A) && openPalm(B) && d(A[0], B[0]) < ks * 1.3 && Lh[9].x < Rh[9].x; }
     if (kPose && okAll && on('kame') && nowT > kame.cool) {
@@ -432,13 +572,15 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
   function beginRec() {
     if (!video.srcObject) { toast.textContent = 'Nyalakan kamera dulu'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1800); return; }
     const type = ['video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
-    chunks = []; mr = new MediaRecorder(out.captureStream(30), type ? { mimeType: type, videoBitsPerSecond: 8e6 } : {});
+    chunks = []; mr = new MediaRecorder(recStream(), type ? { mimeType: type, videoBitsPerSecond: 8e6 } : {});
     mr.ondataavailable = e => e.data.size && chunks.push(e.data);
     mr.onstop = () => {
+      if (songAudio) { songAudio.pause(); songPlaying = false; $('songBtn').textContent = 'Putar lagu'; }
       const ext = (mr.mimeType || type).includes('mp4') ? 'mp4' : 'webm';
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || type }));
       a.download = 'reaksi-tangan.' + ext; a.click(); $('rec').hidden = true; $('recBtn').textContent = 'Rekam';
     };
+    if (songAudio) { songAudio.currentTime = 0; songAudio.play(); songPlaying = true; $('songBtn').textContent = 'Jeda lagu'; }
     mr.start(); $('rec').hidden = false; $('recBtn').textContent = 'Berhenti & simpan';
     const cur = mr, dsec = +$('dur').value; if (dsec) setTimeout(() => { if (mr === cur && cur.state === 'recording') cur.stop(); }, dsec * 1000);
   }
